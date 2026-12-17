@@ -5,7 +5,12 @@
 <body><div class="shell">
 <header class="top"><a href="#inicio" class="brand"><span class="mark" aria-hidden="true">✦</span>Gym Notes</a><span class="status">Primera vista · datos de ejemplo</span></header>
 
+<div id="gym-tabs" class="gym-tabs" role="tablist" aria-label="Secciones de Gym Notes">
+<button type="button" class="gym-tab" id="tab-training" role="tab" aria-selected="true" aria-controls="panel-training">Entrenamiento</button>
+<button type="button" class="gym-tab" id="tab-health" role="tab" aria-selected="false" aria-controls="panel-health" tabindex="-1">Salud</button>
+</div>
 <main id="inicio">
+<div id="panel-training" class="gym-training" role="tabpanel" aria-labelledby="tab-training">
 <section class="hero" aria-labelledby="title"><div class="hero-copy"><p class="smallcaps">Mi diario de gimnasio</p><h1 id="title">Gym <i>Notes</i></h1><p>Tus máquinas, tus series y todo lo que vas ganando.</p><div class="actions"><a href="#maquinas" class="btn primary">Registrar series <span aria-hidden="true">↗</span></a></div></div>
 <svg class="hero-ill" viewBox="0 0 368 280" role="img" aria-label="Ilustración de una mancuerna rosa y una toalla lila">
 <defs><linearGradient id="l1" x2="0" y2="1"><stop stop-color="#f8cfe1"/><stop offset="1" stop-color="#d89cbd"/></linearGradient><linearGradient id="l2" x2="0" y2="1"><stop stop-color="#f5ecff"/><stop offset="1" stop-color="#d9c2ee"/></linearGradient><linearGradient id="l3"><stop stop-color="#dbeddf"/><stop offset="1" stop-color="#b3d5c0"/></linearGradient><linearGradient id="bar"><stop stop-color="#b68eae"/><stop offset=".48" stop-color="#fcf0f7"/><stop offset="1" stop-color="#986d94"/></linearGradient></defs>
@@ -16,8 +21,38 @@
 <div class="main-grid"><section class="panel" id="maquinas" aria-labelledby="machine-title"><div class="panel-head"><div><h2 id="machine-title">Mis máquinas</h2><p class="subtitle">Toca una para anotar tus series.</p></div><button class="btn secondary" id="add-machine">+ Máquina</button></div><div id="machines"></div></section>
 <section class="panel" id="semana" aria-labelledby="week-title"><div class="panel-head"><h2 id="week-title">Esta semana</h2></div><div class="monthline"><b id="days">0</b><span id="days-label">días de gimnasio</span></div><ol class="week" id="days-grid" aria-label="Días de la semana"></ol></section></div>
 <section class="panel" id="historial" aria-labelledby="history-title"><div class="panel-head"><h2 id="history-title">Últimas sesiones</h2><span class="status">Día, series y peso</span></div><ul id="history" class="history"></ul><p class="empty" id="empty" hidden>Aún no hay series guardadas.</p></section>
+</div>
+<section id="panel-health" class="gym-health" role="tabpanel" aria-labelledby="tab-health" hidden>
+<header class="health-head"><p class="smallcaps">Mi diario</p><h1>Salud</h1><p>Anota cómo te encontraste y los pasos que quieras llevar al día.</p></header>
+<div class="health-grid">
+<section class="panel health-panel" aria-labelledby="health-entry-title">
+<h2 id="health-entry-title">Tu día</h2>
+<form id="health-form">
+<label>Fecha<input id="health-date" type="date" required></label>
+<label>Pasos del día <span>(opcional)</span><input id="health-steps" type="number" inputmode="numeric" min="0" max="99999" step="1" placeholder="Ej. 6800"></label>
+<div class="health-fields">
+<label>Sensación <span>(opcional)</span><select id="health-mood"><option value="">Sin anotar</option><option value="bien">Bien</option><option value="normal">Normal</option><option value="pesado">Me costó</option></select></label>
+<label>Energía <span>(opcional)</span><select id="health-energy"><option value="">Sin anotar</option><option value="1">1 · Muy baja</option><option value="2">2 · Baja</option><option value="3">3 · Media</option><option value="4">4 · Alta</option><option value="5">5 · Muy alta</option></select></label>
+</div>
+<label>Nota del día <span>(opcional)</span><textarea id="health-note" maxlength="600" rows="3" placeholder="Algo que quieras recordar…"></textarea></label>
+<button type="submit" class="btn primary">Guardar día</button>
+<p class="state" id="health-message" role="status"></p>
+</form>
+</section>
+<section class="panel health-panel" aria-labelledby="health-chart-title">
+<div class="health-chart-head"><h2 id="health-chart-title">Pasos de la semana</h2><button class="btn quiet" type="button" id="health-today">Hoy</button></div>
+<div class="health-week-nav"><button class="btn quiet" type="button" id="health-prev" aria-label="Semana anterior">‹</button><span id="health-week-label" aria-live="polite"></span><button class="btn quiet" type="button" id="health-next" aria-label="Semana siguiente">›</button></div>
+<p class="health-sum"><strong id="health-week-total">0</strong> pasos anotados</p>
+<p class="subtitle" id="health-chart-caption"></p>
+<ol id="health-chart" aria-label="Pasos anotados por día"></ol>
+<p class="health-summary" id="health-day-summary" role="status"></p>
+</section>
+</div>
+<p class="hint health-privacy">Los pasos se introducen a mano. Gym Notes no accede al podómetro. Lo que anotas se guarda solo en este navegador.</p>
+</section>
 </main><p id="toast" class="state toast" role="status"></p><footer class="foot">Primera versión. Las máquinas, sus fotos y el historial se guardan en este navegador. Los registros iniciales son ficticios.</footer></div>
 <dialog class="dialog" id="machine-dialog" aria-labelledby="new-title"><form id="machine-form"><h2 id="new-title">Nueva máquina</h2><label>Nombre de la máquina<input id="name" required maxlength="45" placeholder="Ej. Prensa de piernas"></label><div class="media-actions"><p class="hint">Foto de la máquina (opcional)</p><div class="actions"><button type="button" class="btn quiet" id="machine-camera">Hacer foto</button><button type="button" class="btn quiet" id="machine-gallery">Elegir imagen</button></div><input hidden id="photo" type="file" accept="image/*" capture="environment"><input hidden id="photo-gallery" type="file" accept="image/*"><p class="hint">La foto te sirve para identificarla. La detección automática aún no está activada.</p><img id="photo-preview" class="photo-preview" alt="Vista previa de la máquina" hidden><p id="photo-state" class="state" role="status"></p></div><div class="actions"><button type="button" class="btn quiet" data-close="machine-dialog">Cancelar</button><button type="submit" class="btn primary">Guardar máquina</button></div></form></dialog>
 <dialog class="dialog" id="session-dialog" aria-labelledby="session-title"><form id="session-form"><h2 id="session-title">Registrar series</h2><p class="reminder" id="last" hidden></p><p class="work-set-label">Series de trabajo</p><div class="grid3"><label>Series<input id="sets" type="number" inputmode="numeric" min="1" max="99" required></label><label>Repeticiones<input id="reps" type="number" inputmode="numeric" min="1" max="999" required></label><label>Peso (kg)<input id="kg" type="text" inputmode="decimal" maxlength="8" placeholder="Opcional"></label></div><fieldset class="warmup"><legend>Calentamiento · opcional</legend><label class="warmup-toggle"><input id="warmup-on" type="checkbox" aria-controls="warmup-fields"> Añadir una serie de calentamiento</label><div id="warmup-fields" class="warmup-inputs" hidden><label>Repeticiones de calentamiento<input id="warmup-reps" type="number" inputmode="numeric" min="1" max="999" disabled></label><label>Peso de calentamiento (kg)<input id="warmup-kg" type="text" inputmode="decimal" maxlength="8" placeholder="Ej. 15" disabled></label></div></fieldset><label>Fecha<input id="date" type="date" required></label><div class="speech-box"><button type="button" class="btn secondary" id="speak"><span aria-hidden="true">◉</span> Dictar series</button><output id="speech-result" aria-live="polite"></output><p class="speech-help" id="speech-help">Solo al pulsar. El navegador puede usar su servicio de voz.</p></div><p id="session-error" class="state error" role="alert"></p><div class="actions"><button type="button" class="btn quiet" data-close="session-dialog">Cancelar</button><button type="submit" class="btn primary">Guardar series</button></div></form></dialog>
 <script type="module" src="./app.js"></script>
+<script type="module" src="./health-ui.js"></script>
 </body></html>

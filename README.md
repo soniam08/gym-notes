@@ -17,3 +17,9 @@ Abre http://localhost:8080. Si usas Windows con el lanzador de Python, puedes ca
 - `public/`: HTML, estilos y recursos de esta demo.
 
 No requiere servidor de datos ni cuentas para probar la interfaz.
+
+## Salud
+
+Un diario opcional por fecha con nota, sensación y energía. Los pasos se añaden a mano; el gráfico permite seleccionar días y navegar por semanas. Entrenamiento y Salud usan entradas distintas en el almacenamiento local, sin conexión con sensores ni sincronización. No hay datos de Salud precargados.
+
+Para comprobar el modelo: `npm run build && node --test test/*.test.mjs`.

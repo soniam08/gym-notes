@@ -7,3 +7,48 @@
 .study-back-link:hover{text-decoration:underline}.study-back-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 
 .warmup{margin:.75rem 0;padding:.6rem .75rem;border:1px solid #e8cede;border-radius:.85rem;background:#fff8fc}.warmup legend{padding:0 .25rem;font-size:.88rem}.warmup .warmup-toggle{display:flex;align-items:center;gap:.45rem;margin:0}.warmup input[type=checkbox]{width:1.15rem;height:1.15rem;min-height:0;margin:0;accent-color:#95658b}.warmup .warmup-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.35rem}.work-set-label{margin:.6rem 0 .1rem;font-size:.82rem;color:#6b5265}.history .warmup-info{display:block;color:#6a4d64}
+
+/* Salud comparte la estética de entrenamiento, pero no sus datos. */
+.gym-tabs{display:flex;gap:.45rem;margin:0 0 .85rem;padding:.28rem;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:1rem;background:#fff9fc}
+.gym-tab{min-height:44px;padding:.42rem .85rem;border:1px solid transparent;border-radius:.72rem;background:transparent;color:#654968;font-size:.88rem;font-weight:650}
+.gym-tab[aria-selected=true]{border-color:#e7c9dc;background:#f4dfed;color:#583754}
+.gym-tab:hover:not([aria-selected=true]){background:#f9edf5}
+.gym-training,.gym-health{display:grid;gap:1.15rem}
+.gym-training[hidden],.gym-health[hidden]{display:none}
+.health-head{padding:1.05rem clamp(1.15rem,4vw,2rem);border:1px solid #efdbe4;border-radius:22px;background:linear-gradient(112deg,#f9ebf2 18%,#f3e8f4 70%,#e8f2e8)}
+.health-head h1{font-size:clamp(2.4rem,5vw,3.8rem);letter-spacing:-.055em;margin:.22rem 0 .36rem;color:#663d65}
+.health-head>p:last-child{font-size:.89rem;color:#644e65}
+.health-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.health-panel h2{color:#5d3860;margin-bottom:.65rem}
+#health-form{display:grid;gap:.68rem}
+#health-form label{display:grid;align-content:start;min-width:0;font-size:.86rem;font-weight:650;color:#5e445f}
+#health-form label>span{display:inline;color:var(--muted);font-weight:400;font-size:.77rem}
+#health-form :is(input,textarea,select){min-height:44px;min-width:0;width:100%;margin-top:.22rem;padding:.4rem .55rem;border:1px solid #e8d5e4;border-radius:.64rem;background:#fcf5fa;color:#4f3652;font:inherit}
+#health-form :focus-visible,.health-day:focus-visible{outline:2px solid #9a5c86;outline-offset:2px}
+#health-form textarea{resize:vertical;font-weight:400}
+#health-form .btn{justify-self:start}
+#health-message{margin:0}
+#health-message:empty{display:none}
+.health-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.health-chart-head,.health-week-nav{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
+.health-chart-head h2{margin-bottom:0}
+.health-chart-head .btn{min-width:44px}
+.health-week-nav{margin:.65rem 0 .48rem;flex-wrap:nowrap}
+.health-week-nav .btn{min-width:44px;padding:.2rem .56rem;font-size:1.35rem}
+#health-week-label{font-size:.79rem;text-align:center;color:#634d65}
+.health-sum{color:#5c4762;font-size:.89rem}
+.health-sum strong{font:400 2.7rem/1.1 Georgia,serif;color:#653b62;letter-spacing:-.045em;margin-right:.23rem}
+#health-chart{list-style:none;padding:0;margin:.55rem 0 .55rem;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.16rem}
+.health-day{display:grid;gap:.12rem;justify-items:center;align-content:center;min-height:44px;width:100%;padding:.28rem .05rem;border:1px solid transparent;border-radius:.58rem;background:transparent;color:#5b4660}
+.health-day[aria-pressed=true]{background:#f6e8f3;border-color:#e0c3da;color:#5d3760}
+.health-day:disabled{opacity:.55;cursor:default}
+.health-track{width:min(79%,28px);height:64px;display:grid;align-items:end;border-radius:.38rem;background:#f4ebf3;overflow:hidden}
+.health-bar{height:var(--bar,0%);width:100%;background:#83a48d;border-radius:.31rem .31rem 0 0}
+.health-track.is-zero .health-bar{height:3px}
+.health-track.is-empty .health-bar{display:none}
+.health-letter{font-size:.71rem;font-weight:700}
+.health-number{font-size:.66rem}
+.health-summary{min-height:3em;padding:.43rem .62rem;border:1px solid #dce7dc;border-radius:.65rem;background:#eef5ed;color:#415f4b;font-size:.82rem}
+.health-privacy{margin:0 .25rem .22rem}
+@media(max-width:690px){.health-grid{grid-template-columns:1fr}}
+@media(max-width:360px){.gym-tab{padding-inline:.6rem}.health-panel{padding:.75rem}.health-track{height:54px}.health-fields{gap:.35rem}}
